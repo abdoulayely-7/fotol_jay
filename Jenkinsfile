@@ -9,36 +9,6 @@ pipeline {
         }
 
         stage('Build') {
-
-## 🧱 Structure de base d’un `Jenkinsfile`
-
-Voici la **structure standard** (Declarative Pipeline) :
-
-
-pipeline {
-    agent any
-
-    stages {
-        stage('Build') {
-            steps {
-                echo 'Compilation du projet...'
-            }
-        }
-
-        stage('Test') {
-            steps {
-                echo 'Exécution des tests...'
-            }
-        }
-
-        stage('Deploy') {
-            steps {
-                echo 'Déploiement de l’application...'
-            }
-        }
-    }
-}
-
             steps {
                 echo '2️⃣ Construction du projet (ex: npm install ou composer install)...'
             }
