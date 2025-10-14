@@ -1,0 +1,42 @@
+{
+  "compilerOptions": {
+    // 📁 Structure des fichiers
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    // ⚙️ Configuration ESM moderne pour Node.js
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "target": "ES2022",
+
+    // 📚 Typage
+    "lib": ["ES2022"],
+    "types": ["node"],
+
+    // 🧩 Génération des fichiers de sortie
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+
+    // 🧠 Options de vérification stricte
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+
+    // 🧹 Style et sécurité du code
+    "noUnusedLocals": true,
+    "noUnusedParameters": false,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+
+    // 🚀 Options modernes
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
+}

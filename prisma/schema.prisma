@@ -1,0 +1,106 @@
+// This is your Prisma schemas file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String         @id @default(uuid())
+  name          String
+  email         String         @unique
+  phone         String         @unique
+  location      String
+  password      String
+  role          Role           @default(VENDEUR)
+  isVIP         Boolean        @default(false)
+  vipExpiry     DateTime?
+  products      Product[]
+  notifications Notification[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Product {
+  id             String        @id @default(uuid())
+  title          String
+  description    String
+  price          Float
+  condition      Condition     @default(NEW)
+  warrantyMonths Int?
+  stock          Int?          @default(1) 
+  location       String
+  categoryId     String
+  category       Category      @relation(fields: [categoryId], references: [id])
+  status         ProductStatus @default(PENDING)
+  publishedAt    DateTime?
+  ownerId        String
+  owner          User          @relation(fields: [ownerId], references: [id])
+  photos         Photo[]
+  views          Int           @default(0)
+  isVip          Boolean       @default(false)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+model Photo {
+  id        String   @id @default(uuid())
+  url       String
+  publicId  String?
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+
+model Category {
+  id          String    @id @default(uuid())
+  name        String    @unique
+  description String?
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  title     String
+  message   String
+  type      NotificationType @default(SYSTEM)
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+}
+
+enum NotificationType {
+  SYSTEM
+  ADMIN
+  MODERATOR
+}
+
+enum ProductStatus {
+  PENDING
+  VALIDATED
+  REJECTED
+  DELETED
+}
+
+enum Role {
+  VENDEUR
+  ADMIN
+  MODERATOR
+}
+
+enum Condition {
+  NEW
+  USED
+  REFURBISHED
+}
