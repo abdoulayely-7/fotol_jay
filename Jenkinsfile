@@ -9,13 +9,12 @@ pipeline {
         }
 
         stage('Build') {
----
 
 ## 🧱 Structure de base d’un `Jenkinsfile`
 
 Voici la **structure standard** (Declarative Pipeline) :
 
-```groovy
+
 pipeline {
     agent any
 
