@@ -4,6 +4,7 @@ import type {Product} from "@prisma/client";
 export interface IProductService {
     createProduct(data: CreateProductInput, userId: string): Promise<Product>;
     getProducts(): Promise<Product[]>;
+    getValidatedProducts(): Promise<Product[]>;
     getProductById(id: string): Promise<Product | null>;
     getProductsByCategory(categoryId: string): Promise<Product[]>;
     getProductsByCondition(condition: string): Promise<Product[]>;

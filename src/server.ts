@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express from "express";
+import cors from 'cors';
 import cookieParser from "cookie-parser";
 import swaggerJsdoc from 'swagger-jsdoc';
 import swaggerUi from 'swagger-ui-express';
@@ -53,6 +54,25 @@ const swaggerOptions = {
 };
 
 const swaggerSpecs = swaggerJsdoc(swaggerOptions);
+
+// Configuration CORS
+app.use(cors({
+    origin: function (origin, callback) {
+        // Autoriser les requêtes sans origine (comme les appels d'API mobile ou Postman)
+        if (!origin) return callback(null, true);
+
+        // Liste des origines autorisées
+        const allowedOrigins = ['http://localhost:4200', 'http://localhost:3002'];
+        if (allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+
+        callback(new Error('Not allowed by CORS'));
+    },
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+}));
 
 // Middleware pour parser les cookies
 app.use(cookieParser());

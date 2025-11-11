@@ -32,6 +32,10 @@ export class ProductService implements IProductService {
         return this.repo.getProducts();
     }
 
+    async getValidatedProducts() {
+        return this.repo.getValidatedProducts();
+    }
+
     async getProductById(id: string) {
         return this.repo.getProductById(id);
     }

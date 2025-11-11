@@ -7,6 +7,7 @@ export default (controller: ProductController) => {
 
     // Routes publiques
     router.get("/", controller.getProducts);
+    router.get("/validated", controller.getValidatedProducts);
     router.get("/:id", controller.getProductById);
     router.get("/category/:categoryId", controller.getProductsByCategory);
     router.get("/condition/:condition", controller.getProductsByCondition);

@@ -2,6 +2,13 @@ import type { Request, Response } from "express";
 import type { ICategoryService } from "../service/ICategoryService.js";
 import { ResponseHandler } from "../utils/ResponseHandler.js";
 
+/**
+ * @swagger
+ * tags:
+ *   - name: Catégories
+ *     description: Gestion des catégories de produits
+ */
+
 export class CategoryController {
     constructor(private categoryService: ICategoryService) {}
 
@@ -122,6 +129,153 @@ export class CategoryController {
      *                         type: string
      *                         example: "unauthorized"
      */
+    /**
+     * @swagger
+     * /categories:
+     *   post:
+     *     summary: Créer une nouvelle catégorie
+     *     tags: [Catégories]
+     *     security:
+     *       - bearerAuth: []
+     *       - cookieAuth: []
+     *     requestBody:
+     *       required: true
+     *       content:
+     *         application/json:
+     *           schema:
+     *             type: object
+     *             required:
+     *               - name
+     *             properties:
+     *               name:
+     *                 type: string
+     *                 minLength: 2
+     *                 maxLength: 50
+     *                 description: Nom de la catégorie (2-50 caractères, unique)
+     *                 example: "Électronique"
+     *               description:
+     *                 type: string
+     *                 maxLength: 200
+     *                 description: Description optionnelle de la catégorie
+     *                 example: "Produits électroniques et gadgets"
+     *     responses:
+     *       201:
+     *         description: Catégorie créée avec succès
+     *         content:
+     *           application/json:
+     *             schema:
+     *               type: object
+     *               properties:
+     *                 status:
+     *                   type: string
+     *                   example: success
+     *                 data:
+     *                   type: object
+     *                   properties:
+     *                     id:
+     *                       type: string
+     *                       description: ID unique de la catégorie
+     *                       example: "550e8400-e29b-41d4-a716-446655440000"
+     *                     name:
+     *                       type: string
+     *                       example: "Électronique"
+     *                     description:
+     *                       type: string
+     *                       nullable: true
+     *                       example: "Produits électroniques et gadgets"
+     *                     createdAt:
+     *                       type: string
+     *                       format: date-time
+     *                       example: "2025-10-13T12:00:00.000Z"
+     *                     updatedAt:
+     *                       type: string
+     *                       format: date-time
+     *                       example: "2025-10-13T12:00:00.000Z"
+     *                 errors:
+     *                   type: array
+     *                   example: []
+     *       400:
+     *         description: Données invalides
+     *         content:
+     *           application/json:
+     *             schema:
+     *               type: object
+     *               properties:
+     *                 status:
+     *                   type: string
+     *                   example: error
+     *                 data:
+     *                   type: null
+     *                 errors:
+     *                   type: array
+     *                   items:
+     *                     type: object
+     *                     properties:
+     *                       field:
+     *                         type: string
+     *                         nullable: true
+     *                         example: "name"
+     *                       message:
+     *                         type: string
+     *                         example: "Le nom doit contenir au moins 2 caractères"
+     *                       code:
+     *                         type: string
+     *                         example: "validation_error"
+     *       403:
+     *         description: Accès non autorisé - Admin requis
+     *         content:
+     *           application/json:
+     *             schema:
+     *               type: object
+     *               properties:
+     *                 status:
+     *                   type: string
+     *                   example: error
+     *                 data:
+     *                   type: null
+     *                 errors:
+     *                   type: array
+     *                   items:
+     *                     type: object
+     *                     properties:
+     *                       field:
+     *                         type: string
+     *                         nullable: true
+     *                         example: "auth"
+     *                       message:
+     *                         type: string
+     *                         example: "Accès non autorisé"
+     *                       code:
+     *                         type: string
+     *                         example: "unauthorized"
+     *       409:
+     *         description: Conflit - Catégorie avec ce nom existe déjà
+     *         content:
+     *           application/json:
+     *             schema:
+     *               type: object
+     *               properties:
+     *                 status:
+     *                   type: string
+     *                   example: error
+     *                 data:
+     *                   type: null
+     *                 errors:
+     *                   type: array
+     *                   items:
+     *                     type: object
+     *                     properties:
+     *                       field:
+     *                         type: string
+     *                         nullable: true
+     *                         example: "name"
+     *                       message:
+     *                         type: string
+     *                         example: "Une catégorie avec ce nom existe déjà"
+     *                       code:
+     *                         type: string
+     *                         example: "duplicate_name"
+     */
     createCategory = async (req: Request, res: Response): Promise<void> => {
         try {
             // Vérifier que l'utilisateur est admin
@@ -146,6 +300,48 @@ export class CategoryController {
         }
     };
 
+    /**
+     * @swagger
+     * /categories:
+     *   get:
+     *     summary: Récupérer toutes les catégories
+     *     tags: [Catégories]
+     *     responses:
+     *       200:
+     *         description: Liste des catégories récupérée avec succès
+     *         content:
+     *           application/json:
+     *             schema:
+     *               type: object
+     *               properties:
+     *                 status:
+     *                   type: string
+     *                   example: success
+     *                 data:
+     *                   type: array
+     *                   items:
+     *                     type: object
+     *                     properties:
+     *                       id:
+     *                         type: string
+     *                         description: ID unique de la catégorie
+     *                         example: "550e8400-e29b-41d4-a716-446655440000"
+     *                       name:
+     *                         type: string
+     *                         example: "Électronique"
+     *                       description:
+     *                         type: string
+     *                         nullable: true
+     *                         example: "Produits électroniques et gadgets"
+     *                       createdAt:
+     *                         type: string
+     *                         format: date-time
+     *                         example: "2025-10-13T12:00:00.000Z"
+     *                       updatedAt:
+     *                         type: string
+     *                         format: date-time
+     *                         example: "2025-10-13T12:00:00.000Z"
+     */
     /**
      * @swagger
      * /categories:

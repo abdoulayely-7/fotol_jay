@@ -47,6 +47,30 @@ export class ProductRepository implements IProductRepository {
         });
     }
 
+    async getValidatedProducts() {
+        return prisma.product.findMany({
+            where: { status: "VALIDATED" },
+            include: {
+                photos: true,
+                category: true,
+                owner: {
+                    select: {
+                        id: true,
+                        name: true,
+                        email: true,
+                        phone: true,
+                        role: true,
+                        isVIP: true,
+                        vipExpiry: true,
+                        createdAt: true,
+                        updatedAt: true,
+                    }
+                }
+            },
+            orderBy: { isVip: "desc" },
+        });
+    }
+
     async getProductById(id: string) {
         return prisma.product.findUnique({
             where: { id: id.toString() },
