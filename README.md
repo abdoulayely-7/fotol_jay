@@ -8,7 +8,7 @@ Une API REST moderne pour la plateforme Fotol Jay, construite avec Node.js, Type
 - **TypeScript** - Typage statique
 - **Express.js** - Framework web
 - **Prisma** - ORM pour base de données
-- **MySQL** - Base de données
+- **Postgres** - Base de données
 - **Zod** - Validation des données
 - **JWT** - Authentification
 - **bcrypt** - Hashage des mots de passe
@@ -18,7 +18,7 @@ Une API REST moderne pour la plateforme Fotol Jay, construite avec Node.js, Type
 ## 📋 Prérequis
 
 - Node.js >= 18
-- MySQL >= 8.0
+- Postgres >= 8.0
 - Compte Cloudinary (pour l'upload d'images)
 
 ## 🛠️ Installation
@@ -38,7 +38,7 @@ Une API REST moderne pour la plateforme Fotol Jay, construite avec Node.js, Type
    Créer un fichier `.env` à la racine :
    ```env
    # Base de données
-   DATABASE_URL="mysql://user:password@localhost:3306/fotol_jay"
+   DATABASE_URL="Postgres://user:password@localhost:3306/fotol_jay"
 
    # JWT
    JWT_SECRET="votre-secret-jwt-très-long-et-complexe"
@@ -425,7 +425,7 @@ npm run test:integration
 2. **Variables d'environnement de production**
    ```env
    NODE_ENV=production
-   DATABASE_URL="mysql://prod-user:prod-pass@prod-host:3306/fotol_jay"
+   DATABASE_URL="Postgres://prod-user:prod-pass@prod-host:3306/fotol_jay"
    ```
 
 3. **Démarrage en production**
